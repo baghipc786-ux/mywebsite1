@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beginner JavaScript Examples</title>
+    <style>
+        .box {
+            width: 200px;
+            height: 100px;
+            background-color: rgb(148, 103, 103);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>1. Change Text Content</h2>
+    <p id="text1">Original text here.</p>
+    <button onclick="document.getElementById('text1').textContent = 'Text has been changed!'">Change Text</button>
+
+    <hr>
+
+    <h2>2. Change Image Source</h2>
+    <img id="image1" src="download (4).jpg" alt="Sample">
+    <button onclick="document.getElementById('image1').src = 'download (2).jpg'">Change
+        Image</button>
+
+    <hr>
+
+    <h2>3. Change Background Color</h2>
+    <div id="box1" class="box"></div>
+    <button onclick="document.getElementById('box1').style.backgroundColor = 'lightblue'">Change Color</button>
+
+    <hr>
+
+    <h2>4. Display Input Value</h2>
+    <input type="text" id="input1" placeholder="Type something">
+    <p id="display1"></p>
+    <script>
+        document.getElementById('input1').addEventListener('input', function () {
+            document.getElementById('display1').textContent = this.value;
+        });
+    </script>
+
+    <hr>
+
+    <h2>5. Toggle Visibility</h2>
+    <p id="para1">This paragraph can be hidden or shown.</p>
+    <button onclick="
+    let p = document.getElementById('para1');
+    p.style.display = (p.style.display === 'none') ? 'block' : 'none';
+">Toggle Paragraph</button>
+
+    <hr>
+
+    <h2>6. Change Font Size</h2>
+    <p id="font1">This text will grow!</p>
+    <button onclick="document.getElementById('font1').style.fontSize = '24px'">Increase Font Size</button>
+
+    <hr>
+
+    <h2>7. Add List Item</h2>
+    <ul id="list1">
+        <li>Item 1</li>
+    </ul>
+    <button onclick="
+    let li = document.createElement('li');
+    li.textContent = 'New Item';
+    document.getElementById('list1').appendChild(li);
+">Add Item</button>
+
+    <hr>
+
+    <h2>8. Remove List Item</h2>
+    <ul id="list2">
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+    <button onclick="
+    let list = document.getElementById('list2');
+    if (list.lastChild) list.removeChild(list.lastChild);
+">Remove Last Item</button>
+
+    <hr>
+
+    <h2>9. Hover Effect</h2>
+    <p id="hover1">Hover over me!</p>
+    <script>
+        let hoverText = document.getElementById('hover1');
+        hoverText.addEventListener('mouseover', function () {
+            hoverText.style.color = 'red';
+        });
+        hoverText.addEventListener('mouseout', function () {
+            hoverText.style.color = 'black';
+        });
+    </script>
+
+    <hr>
+
+    <h2>10. Counter</h2>
+    <p id="count1">0</p>
+    <button onclick="
+    let counter = document.getElementById('count1');
+    counter.textContent = parseInt(counter.textContent) + 1;
+">Increase Counter</button>
+
+
+</body>
+
+</html>
